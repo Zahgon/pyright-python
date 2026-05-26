@@ -56,17 +56,17 @@ def get(url: str, **kwargs: object) -> 'Response':
 
 def post(url, body=None, **kwargs):
     """post performs an HTTP POST request."""
-    return request('POST', url=url, body=body, **kwargs)
+    pass
 
 
 def head(url, **kwargs):
     """head performs an HTTP HEAD request."""
-    return request('HEAD', url=url, **kwargs)
+    pass
 
 
 def put(url, body=None, **kwargs):
     """put performs an HTTP PUT request."""
-    return request('PUT', url=url, body=body, **kwargs)
+    pass
 
 
 def patch(url, body=None, **kwargs):
@@ -76,7 +76,7 @@ def patch(url, body=None, **kwargs):
 
 def delete(url, **kwargs):
     """delete performs an HTTP DELETE request."""
-    return request('DELETE', url=url, **kwargs)
+    pass
 
 
 @contextlib.contextmanager
@@ -173,13 +173,13 @@ class Response:
     def ok(self):
         """ok returns whether the response had a successful status code
         (anything other than a 40x or 50x)."""
-        return not (400 <= self.status_code < 600)
+        pass
 
     @property
     def content(self):
         """content returns the response body (the `body` member). This is an
         alias for compatibility with requests.Response."""
-        return self.body
+        pass
 
     def raise_for_status(self):
         """raise_for_status checks the response's success code, raising an
@@ -192,17 +192,6 @@ class Response:
         import json as jsonlib
         return jsonlib.loads(self.body)
 
-    def _debugstr(self):
-        buf = io.StringIO()
-        print("HTTP", self.status_code, file=buf)
-        for k, v in self.headers.items():
-            print(f"{k}: {v}", file=buf)
-        print(file=buf)
-        try:
-            print(self.body.decode('utf-8'), file=buf)
-        except UnicodeDecodeError:
-            print(f"<{len(self.body)} bytes binary data>", file=buf)
-        return buf.getvalue()
 
 
 class TooManyRedirects(HTTPException):
@@ -240,15 +229,6 @@ class UnixHTTPConnection(HTTPConnection):
         super(UnixHTTPConnection, self).__init__('localhost', timeout=timeout)
         self._unix_path = path
 
-    def connect(self):
-        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        try:
-            sock.settimeout(self.timeout)
-            sock.connect(self._unix_path)
-        except Exception:
-            sock.close()
-            raise
-        self.sock = sock
 
 
 def _check_redirect(url, status, response_headers):
